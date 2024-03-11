@@ -9,6 +9,7 @@ import numpy as np
 import random as rand
 from tqdm import tqdm
 
+
 class GA():
     
     domXi_min = -10     # مقدار min یک جواب
