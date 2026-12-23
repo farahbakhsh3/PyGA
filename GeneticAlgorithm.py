@@ -40,9 +40,10 @@ def crossover(population):
     parents = np.array(parents)
     np.random.shuffle(parents)
 
+    parents = np.asarray(parents).reshape(-1, population.shape[1])
+
     childs = []
-    l = int(len(parents) / 2)
-    for i in range(0,l,2):
+    for i in range(0, len(parents) - 1, 2):
         p1 = parents[i]
         p2 = parents[i+1]
 
@@ -53,7 +54,7 @@ def crossover(population):
         childs.append(c1)
         childs.append(c2)
 
-    childs = np.array(childs)
+    childs = np.asarray(childs).reshape(-1, population.shape[1])
 
     return childs
 
